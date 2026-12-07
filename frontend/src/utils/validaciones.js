@@ -26,7 +26,12 @@ const REGLAS = [
     mensaje: "Ingresá un DNI válido: solo números, 7 u 8 dígitos.",
   },
   { campo: "genero", obligatorio: "Seleccioná tu género." },
-  { campo: "calle", obligatorio: "La calle es obligatoria." },
+  {
+    campo: "calle",
+    obligatorio: "La calle es obligatoria.",
+    permitidos: LETRAS,
+    mensaje: "La calle solo puede contener letras y espacios.",
+  },
   {
     campo: "numero",
     obligatorio: "El número de la dirección es obligatorio.",

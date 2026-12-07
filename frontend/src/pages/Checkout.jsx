@@ -45,7 +45,7 @@ const CAMPOS_NUMERICOS = [...CAMPOS_COMPRADOR, ...CAMPOS_DIRECCION]
   .filter((campo) => campo.largo)
   .map((campo) => campo.id);
 
-const CAMPOS_LETRAS = ["nombre", "apellido", "ciudad"];
+const CAMPOS_LETRAS = ["nombre", "apellido", "calle", "ciudad"];
 
 // Página para finalizar la compra: resumen, cálculo de envío y total, y formulario con validación de los datos del comprador.
 const Checkout = () => {
