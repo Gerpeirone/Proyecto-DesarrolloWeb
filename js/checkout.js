@@ -121,6 +121,7 @@ const validarFormulario = () => {
     validarDni() &&
     validarObligatorio("genero", "Seleccioná tu género.") &&
     validarObligatorio("calle", "La calle es obligatoria.") &&
+    validarSoloLetras("calle", "La calle") &&
     validarObligatorio("numero", "El número de la dirección es obligatorio.") &&
     validarNumeroCalle() &&
     validarNumero("piso", 1, 2, false, "El piso debe ser un número de hasta 2 dígitos.") &&
