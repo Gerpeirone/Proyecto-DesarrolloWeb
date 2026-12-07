@@ -33,33 +33,18 @@ const PRODUCTOS = [
 
 let productoActual = null;
 
-/**
- * Obtiene el identificador del producto indicado en la dirección de la página.
- * @method obtenerIdDeUrl
- * @return {number} Identificador del producto, o NaN si no es un número.
- */
+// Obtiene el identificador del producto indicado en la dirección de la página.
 const obtenerIdDeUrl = () => {
   const parametros = new URLSearchParams(window.location.search);
   return Number(parametros.get("id"));
 };
 
-/**
- * Busca un producto del catálogo por su identificador.
- * @method buscarProducto
- * @param {number} id - Identificador del producto.
- * @return {object|null} Producto encontrado, o null si no existe.
- */
+// Busca un producto del catálogo por su identificador.
 const buscarProducto = (id) => {
-  const encontrados = PRODUCTOS.filter((producto) => producto.id === id);
-  return encontrados.length > 0 ? encontrados[0] : null;
+  return PRODUCTOS.find((producto) => producto.id === id) ?? null;
 };
 
-/**
- * Muestra en grande la miniatura elegida y la marca como activa.
- * @method cambiarImagen
- * @param {string} idElegida - Identificador de la miniatura en la que hizo clic el usuario.
- * @return {void}
- */
+// Muestra en grande la miniatura elegida y la marca como activa.
 const cambiarImagen = (idElegida) => {
   const galeria = [productoActual.imagen, productoActual.imagenSecundaria];
   galeria.forEach((ruta, indice) => {
@@ -73,27 +58,17 @@ const cambiarImagen = (idElegida) => {
   });
 };
 
-/**
- * Lee la cantidad ingresada y comprueba que sea un número entre 1 y el máximo.
- * @method leerCantidad
- * @return {number|null} Cantidad ingresada, o null si el valor no es válido.
- */
+// Lee la cantidad ingresada y comprueba que sea un número entre 1 y el máximo.
 const leerCantidad = () => {
   const texto = document.getElementById("cantidad").value.trim();
   const cantidad = Number(texto);
-  if (texto === "" || isNaN(cantidad) || cantidad < 1 || cantidad > CANTIDAD_MAXIMA) {
+  if (!Number.isInteger(cantidad) || cantidad < 1 || cantidad > CANTIDAD_MAXIMA) {
     return null;
   }
   return cantidad;
 };
 
-/**
- * Mientras el usuario escribe la cantidad, deja solo números, no permite superar
- * el máximo y actualiza el subtotal.
- * @method limitarCantidad
- * @param {HTMLInputElement} campo - Campo de cantidad.
- * @return {void}
- */
+// Mientras el usuario escribe la cantidad, deja solo números, no permite superar el máximo y actualiza el subtotal.
 const limitarCantidad = (campo) => {
   dejarSoloNumeros(campo);
   if (Number(campo.value) > CANTIDAD_MAXIMA) {
@@ -102,11 +77,7 @@ const limitarCantidad = (campo) => {
   actualizarSubtotal();
 };
 
-/**
- * Calcula y muestra el subtotal (precio por cantidad) del producto en pantalla.
- * @method actualizarSubtotal
- * @return {void}
- */
+// Calcula y muestra el subtotal (precio por cantidad) del producto en pantalla.
 const actualizarSubtotal = () => {
   const cantidad = leerCantidad();
   const subtotal = document.getElementById("producto-subtotal");
@@ -117,12 +88,7 @@ const actualizarSubtotal = () => {
   subtotal.innerText = "Subtotal: " + formatearPrecio(productoActual.precio * cantidad);
 };
 
-/**
- * Carga en la página los datos del producto indicado en la dirección.
- * Si el producto no existe, muestra un aviso en su lugar.
- * @method mostrarProducto
- * @return {void}
- */
+// Carga en la página los datos del producto indicado en la dirección. Si el producto no existe, muestra un aviso en su lugar.
 const mostrarProducto = () => {
   productoActual = buscarProducto(obtenerIdDeUrl());
 
@@ -157,12 +123,7 @@ const mostrarProducto = () => {
   actualizarSubtotal();
 };
 
-/**
- * Valida la cantidad ingresada y agrega el producto en pantalla al carrito.
- * Si la cantidad es incorrecta avisa al usuario y blanquea el campo.
- * @method agregarProductoActual
- * @return {void}
- */
+// Valida la cantidad ingresada y agrega el producto en pantalla al carrito. Si la cantidad es incorrecta avisa al usuario y blanquea el campo.
 const agregarProductoActual = () => {
   const campoCantidad = document.getElementById("cantidad");
   const cantidad = leerCantidad();

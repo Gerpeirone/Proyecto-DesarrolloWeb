@@ -62,13 +62,7 @@ const REGLAS = [
   { campo: "provincia", obligatorio: "Seleccioná una provincia." },
 ];
 
-/**
- * Indica si todos los caracteres de un texto están dentro de los permitidos.
- * @method soloContiene
- * @param {string} texto - Texto a revisar.
- * @param {string} permitidos - Caracteres aceptados.
- * @return {boolean} true si el texto no tiene ningún carácter fuera de los permitidos.
- */
+// Indica si todos los caracteres de un texto están dentro de los permitidos.
 const soloContiene = (texto, permitidos) => {
   for (let i = 0; i < texto.length; i++) {
     if (!permitidos.includes(texto[i].toLowerCase())) {
@@ -78,13 +72,7 @@ const soloContiene = (texto, permitidos) => {
   return true;
 };
 
-/**
- * Quita del texto los caracteres que no están permitidos.
- * @method filtrarTexto
- * @param {string} texto - Valor escrito por el usuario.
- * @param {string} permitidos - Caracteres aceptados.
- * @return {string} El mismo texto, solo con los caracteres permitidos.
- */
+// Quita del texto los caracteres que no están permitidos.
 const filtrarTexto = (texto, permitidos) => {
   let limpio = "";
   for (let i = 0; i < texto.length; i++) {
@@ -95,58 +83,32 @@ const filtrarTexto = (texto, permitidos) => {
   return limpio;
 };
 
-/**
- * Deja en el texto solo los números, para los campos numéricos.
- * @method dejarSoloNumeros
- * @param {string} texto - Valor escrito por el usuario.
- * @return {string} El mismo texto, solo con sus dígitos.
- */
+// Deja en el texto solo los números, para los campos numéricos.
 export const dejarSoloNumeros = (texto) => {
   return filtrarTexto(texto, NUMEROS);
 };
 
-/**
- * Deja en el texto solo las letras y espacios, para los campos de nombre, apellido y ciudad.
- * @method dejarSoloLetras
- * @param {string} texto - Valor escrito por el usuario.
- * @return {string} El mismo texto, solo con sus letras y espacios.
- */
+// Deja en el texto solo las letras y espacios, para los campos de nombre, apellido y ciudad.
 export const dejarSoloLetras = (texto) => {
   return filtrarTexto(texto, LETRAS);
 };
 
-/**
- * Prepara la cantidad que escribe el usuario: deja solo números y no permite superar el máximo.
- * @method limitarCantidad
- * @param {string} texto - Valor escrito por el usuario.
- * @return {string} Cantidad lista para mostrar en el campo.
- */
+// Prepara la cantidad que escribe el usuario: deja solo números y no permite superar el máximo.
 export const limitarCantidad = (texto) => {
   const digitos = dejarSoloNumeros(texto);
   return Number(digitos) > CANTIDAD_MAXIMA ? String(CANTIDAD_MAXIMA) : digitos;
 };
 
-/**
- * Convierte el texto ingresado como cantidad en un número válido.
- * @method leerCantidad
- * @param {string} texto - Valor escrito por el usuario.
- * @return {number|null} Número entre 1 y el máximo, o null si el valor no es válido.
- */
+// Convierte el texto ingresado como cantidad en un número válido.
 export const leerCantidad = (texto) => {
   const cantidad = Number(texto);
-  if (texto.trim() === "" || isNaN(cantidad) || cantidad < 1 || cantidad > CANTIDAD_MAXIMA) {
+  if (!Number.isInteger(cantidad) || cantidad < 1 || cantidad > CANTIDAD_MAXIMA) {
     return null;
   }
   return cantidad;
 };
 
-/**
- * Indica si un valor con contenido cumple el formato de su regla.
- * @method cumpleFormato
- * @param {object} regla - Regla del campo, con los caracteres permitidos y, si es numérico, su largo.
- * @param {string} texto - Valor ingresado, sin espacios al principio ni al final.
- * @return {boolean} true si el valor es correcto.
- */
+// Indica si un valor con contenido cumple el formato de su regla.
 const cumpleFormato = (regla, texto) => {
   if (regla.permitidos === undefined) {
     return true;
@@ -162,41 +124,26 @@ const cumpleFormato = (regla, texto) => {
   return largoCorrecto && !empiezaConCero;
 };
 
-/**
- * Comprueba un único campo del formulario de compra.
- * @method validarCampo
- * @param {string} campo - Nombre del campo a comprobar.
- * @param {string} valor - Valor ingresado por el usuario.
- * @param {boolean} exigirObligatorio - Indica si un campo vacío debe informarse como error.
- * @return {string|null} Mensaje de error, o null si el valor es correcto.
- */
+// Comprueba un único campo del formulario de compra.
 export const validarCampo = (campo, valor, exigirObligatorio) => {
-  const encontradas = REGLAS.filter((item) => item.campo === campo);
+  const regla = REGLAS.find((item) => item.campo === campo);
   const texto = valor.trim();
 
-  if (encontradas.length === 0) {
+  if (!regla) {
     return null;
   }
-  const regla = encontradas[0];
   if (texto === "") {
     return exigirObligatorio && regla.obligatorio ? regla.obligatorio : null;
   }
   return cumpleFormato(regla, texto) ? null : regla.mensaje;
 };
 
-/**
- * Valida todos los datos del formulario de compra, en orden.
- * @method validarCompra
- * @param {object} datos - Valores del formulario, indexados por nombre de campo.
- * @param {string} metodoEnvio - Identificador del método de envío elegido.
- * @return {{campo: string, mensaje: string}|null} Primer error encontrado, o null si todo es correcto.
- */
+// Valida todos los datos del formulario de compra, en orden.
 export const validarCompra = (datos, metodoEnvio) => {
-  for (let i = 0; i < REGLAS.length; i++) {
-    const campo = REGLAS[i].campo;
+  for (const { campo } of REGLAS) {
     const mensaje = validarCampo(campo, datos[campo], true);
     if (mensaje) {
-      return { campo: campo, mensaje: mensaje };
+      return { campo, mensaje };
     }
   }
 

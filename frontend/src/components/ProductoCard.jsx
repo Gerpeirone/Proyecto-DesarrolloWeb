@@ -1,13 +1,7 @@
 import { Link } from "react-router-dom";
 import { formatearPrecio } from "@utils/formato";
 
-/**
- * Tarjeta de un producto para los listados.
- * @method ProductoCard
- * @param {object} props - Propiedades del componente.
- * @param {object} props.producto - Producto a mostrar.
- * @return {JSX.Element} Tarjeta con imágenes, nombre, precio y enlace al detalle.
- */
+// Tarjeta de un producto para los listados.
 const ProductoCard = ({ producto }) => {
   return (
     <article className="producto">

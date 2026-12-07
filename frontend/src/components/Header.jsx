@@ -2,30 +2,16 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { CATEGORIAS } from "@data/tienda";
 
-/**
- * Encabezado del sitio: logo, acceso al carrito y menú de navegación.
- * @method Header
- * @param {object} props - Propiedades del componente.
- * @param {number} props.cantidad - Unidades que hay en el carrito.
- * @return {JSX.Element} Encabezado con la navegación entre páginas.
- */
+// Encabezado del sitio: logo, acceso al carrito y menú de navegación.
 const Header = ({ cantidad }) => {
   const [menuAbierto, setMenuAbierto] = useState(false);
 
-  /**
-   * Abre o cierra el menú de navegación.
-   * @method alternarMenu
-   * @return {void}
-   */
+  // Abre o cierra el menú de navegación.
   const alternarMenu = () => {
     setMenuAbierto(!menuAbierto);
   };
 
-  /**
-   * Cierra el menú de navegación.
-   * @method cerrarMenu
-   * @return {void}
-   */
+  // Cierra el menú de navegación.
   const cerrarMenu = () => {
     setMenuAbierto(false);
   };

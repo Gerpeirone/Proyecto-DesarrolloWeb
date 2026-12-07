@@ -1,8 +1,4 @@
-/**
- * Pie de página del sitio.
- * @method Footer
- * @return {JSX.Element} Pie con la leyenda de derechos.
- */
+// Pie de página del sitio.
 const Footer = () => {
   return (
     <footer>

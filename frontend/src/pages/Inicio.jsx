@@ -4,11 +4,7 @@ import Carrusel from "@components/Carrusel";
 import ListaProductos from "@components/ListaProductos";
 import { REDES } from "@data/tienda";
 
-/**
- * Página de inicio: promociones, productos más vendidos y datos de la tienda.
- * @method Inicio
- * @return {JSX.Element} Contenido de la página principal.
- */
+// Página de inicio: promociones, productos más vendidos y datos de la tienda.
 const Inicio = () => {
   const [productos, setProductos] = useState(null);
   const [error, setError] = useState(false);

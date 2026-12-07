@@ -1,10 +1,6 @@
 import { PROMOCIONES } from "@data/tienda";
 
-/**
- * Carrusel de promociones de la página de inicio.
- * @method Carrusel
- * @return {JSX.Element} Imágenes de las promociones vigentes.
- */
+// Carrusel de promociones de la página de inicio.
 const Carrusel = () => {
   return (
     <section className="carrusel" aria-label="Ofertas destacadas">

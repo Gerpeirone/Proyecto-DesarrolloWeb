@@ -5,14 +5,10 @@ import Aviso from "@components/Aviso";
 import ListaProductos from "@components/ListaProductos";
 import { CATEGORIAS } from "@data/tienda";
 
-/**
- * Página de una categoría: lista los productos de la categoría indicada en la ruta.
- * @method Categoria
- * @return {JSX.Element} Listado de productos o aviso si la categoría no existe.
- */
+// Página de una categoría: lista los productos de la categoría indicada en la ruta.
 const Categoria = () => {
   const { categoria } = useParams();
-  const encontradas = CATEGORIAS.filter((item) => item.id === categoria);
+  const seleccionada = CATEGORIAS.find((item) => item.id === categoria);
   const [productos, setProductos] = useState(null);
   const [error, setError] = useState(false);
 
@@ -20,11 +16,11 @@ const Categoria = () => {
     setProductos(null);
     setError(false);
     obtenerProductos(categoria)
-      .then((datos) => setProductos(datos))
+      .then(setProductos)
       .catch(() => setError(true));
   }, [categoria]);
 
-  if (encontradas.length === 0) {
+  if (!seleccionada) {
     return (
       <Aviso
         titulo="Categoría no encontrada"
@@ -37,7 +33,7 @@ const Categoria = () => {
 
   return (
     <>
-      <h2>{encontradas[0].nombre}</h2>
+      <h2>{seleccionada.nombre}</h2>
       <ListaProductos productos={productos} error={error} />
     </>
   );

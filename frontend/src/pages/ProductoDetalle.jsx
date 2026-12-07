@@ -4,11 +4,7 @@ import { obtenerProductoPorId } from "@api/productosApi";
 import Aviso from "@components/Aviso";
 import FichaProducto from "@components/FichaProducto";
 
-/**
- * Página de detalle: busca el producto indicado en la ruta y muestra su ficha.
- * @method ProductoDetalle
- * @return {JSX.Element} Ficha del producto o aviso si no existe.
- */
+// Página de detalle: busca el producto indicado en la ruta y muestra su ficha.
 const ProductoDetalle = () => {
   const { id } = useParams();
   const { agregarAlCarrito, mostrarAviso } = useOutletContext();
@@ -19,7 +15,7 @@ const ProductoDetalle = () => {
     setProducto(undefined);
     setError(false);
     obtenerProductoPorId(id)
-      .then((datos) => setProducto(datos))
+      .then(setProducto)
       .catch(() => setError(true));
   }, [id]);
 

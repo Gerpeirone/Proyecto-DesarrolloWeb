@@ -6,16 +6,7 @@ const TIPOS_AVISO = {
   confirmar: { titulo: "¿Estás seguro?", icono: "?" },
 };
 
-/**
- * Ventana (dialog) con la que el sitio le avisa al usuario de un error, de una acción
- * realizada o le pide confirmar una acción. Se abre cada vez que recibe un aviso nuevo.
- * @method VentanaAviso
- * @param {object} props - Propiedades del componente.
- * @param {{texto: string, tipo: string, textoBoton: string}|null} props.aviso - Mensaje a mostrar, su tipo ("error", "exito" o "confirmar") y el texto del botón principal; null si no hay aviso.
- * @param {Function} props.alResponder - Recibe true si el usuario eligió el botón principal o false si eligió Cancelar.
- * @param {Function} props.alCerrar - Se ejecuta cuando la ventana se cierra (también con la tecla Escape).
- * @return {JSX.Element} Ventana de aviso.
- */
+// Ventana (dialog) con la que el sitio le avisa al usuario de un error, de una acción realizada o le pide confirmar una acción. Se abre cada vez que recibe un aviso nuevo.
 const VentanaAviso = ({ aviso, alResponder, alCerrar }) => {
   const tipo = aviso === null ? "error" : aviso.tipo;
 

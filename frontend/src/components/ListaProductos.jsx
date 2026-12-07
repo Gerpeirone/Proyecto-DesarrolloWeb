@@ -1,14 +1,6 @@
 import ProductoCard from "@components/ProductoCard";
 
-/**
- * Grilla de productos; mientras se consulta la API muestra un aviso de carga
- * y si la consulta falla muestra un mensaje de error.
- * @method ListaProductos
- * @param {object} props - Propiedades del componente.
- * @param {Array<object>|null} props.productos - Productos a mostrar; null mientras se están cargando.
- * @param {boolean} props.error - Indica si la consulta falló.
- * @return {JSX.Element} Listado de tarjetas o mensaje de estado.
- */
+// Grilla de productos; mientras se consulta la API muestra un aviso de carga y si la consulta falla muestra un mensaje de error.
 const ListaProductos = ({ productos, error }) => {
   if (error) {
     return (

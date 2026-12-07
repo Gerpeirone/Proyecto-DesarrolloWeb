@@ -47,12 +47,7 @@ const CAMPOS_NUMERICOS = [...CAMPOS_COMPRADOR, ...CAMPOS_DIRECCION]
 
 const CAMPOS_LETRAS = ["nombre", "apellido", "ciudad"];
 
-/**
- * Página para finalizar la compra: resumen, cálculo de envío y total,
- * y formulario con validación de los datos del comprador.
- * @method Checkout
- * @return {JSX.Element} Formulario de compra o aviso si el carrito está vacío.
- */
+// Página para finalizar la compra: resumen, cálculo de envío y total, y formulario con validación de los datos del comprador.
 const Checkout = () => {
   const { carrito, vaciarCarrito, mostrarAviso } = useOutletContext();
   const navigate = useNavigate();
@@ -63,12 +58,7 @@ const Checkout = () => {
   const envio = calcularEnvio(metodoEnvio, subtotal);
   const total = subtotal + envio;
 
-  /**
-   * Guarda en el estado el valor escrito o elegido en un campo.
-   * @method cambiarDato
-   * @param {React.ChangeEvent<HTMLInputElement|HTMLSelectElement|HTMLTextAreaElement>} evento - Cambio en un campo.
-   * @return {void}
-   */
+  // Guarda en el estado el valor escrito o elegido en un campo.
   const cambiarDato = (evento) => {
     const { name, value } = evento.target;
     let valor = value;
@@ -80,24 +70,13 @@ const Checkout = () => {
     setDatos((actuales) => ({ ...actuales, [name]: valor }));
   };
 
-  /**
-   * Avisa al usuario de un valor incorrecto y blanquea el campo.
-   * @method informarError
-   * @param {string} campo - Nombre del campo con el valor incorrecto.
-   * @param {string} mensaje - Texto que se muestra al usuario.
-   * @return {void}
-   */
+  // Avisa al usuario de un valor incorrecto y blanquea el campo.
   const informarError = (campo, mensaje) => {
     mostrarAviso(mensaje);
     setDatos((actuales) => ({ ...actuales, [campo]: "" }));
   };
 
-  /**
-   * Valida un campo cuando el usuario sale de él, si escribió algo.
-   * @method validarAlSalir
-   * @param {React.FocusEvent<HTMLInputElement>} evento - Pérdida de foco de un campo.
-   * @return {void}
-   */
+  // Valida un campo cuando el usuario sale de él, si escribió algo.
   const validarAlSalir = (evento) => {
     const { name, value } = evento.target;
     const mensaje = validarCampo(name, value, false);
@@ -106,22 +85,12 @@ const Checkout = () => {
     }
   };
 
-  /**
-   * Guarda el método de envío elegido para recalcular el total.
-   * @method cambiarEnvio
-   * @param {React.ChangeEvent<HTMLInputElement>} evento - Cambio en las opciones de envío.
-   * @return {void}
-   */
+  // Guarda el método de envío elegido para recalcular el total.
   const cambiarEnvio = (evento) => {
     setMetodoEnvio(evento.target.value);
   };
 
-  /**
-   * Procesa el envío del formulario: valida, informa el total y vacía el carrito.
-   * @method confirmarCompra
-   * @param {React.FormEvent<HTMLFormElement>} evento - Envío del formulario.
-   * @return {void}
-   */
+  // Procesa el envío del formulario: valida, informa el total y vacía el carrito.
   const confirmarCompra = (evento) => {
     evento.preventDefault();
     const error = validarCompra(datos, metodoEnvio);
@@ -142,12 +111,7 @@ const Checkout = () => {
     mostrarAviso(`¡Gracias por tu compra! El total a pagar es ${formatearPrecio(total)}.`, "exito");
   };
 
-  /**
-   * Arma la etiqueta y el campo de texto de un dato del formulario.
-   * @method dibujarCampo
-   * @param {{id: string, etiqueta: string, ejemplo: string, largo: (number|undefined)}} campo - Configuración del campo; largo indica que es numérico y su máximo de dígitos.
-   * @return {JSX.Element} Etiqueta y campo de texto asociados.
-   */
+  // Arma la etiqueta y el campo de texto de un dato del formulario.
   const dibujarCampo = (campo) => {
     return (
       <div className="campo" key={campo.id}>
