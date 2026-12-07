@@ -110,6 +110,17 @@ const validarEnvioExpress = () => {
   return false;
 };
 
+const validarLargoDeCampos = () => {
+  const campos = document.querySelectorAll('input[type="text"][maxlength], textarea[maxlength]');
+  for (const campo of campos) {
+    if (campo.value.length > campo.maxLength) {
+      const etiqueta = campo.labels[0].textContent.trim();
+      return informarError(campo, etiqueta + " admite hasta " + campo.maxLength + " caracteres.");
+    }
+  }
+  return true;
+};
+
 // Valida todos los datos del formulario de compra, en orden.
 const validarFormulario = () => {
   return (
@@ -130,6 +141,7 @@ const validarFormulario = () => {
     validarObligatorio("ciudad", "La ciudad es obligatoria.") &&
     validarSoloLetras("ciudad", "La ciudad") &&
     validarObligatorio("provincia", "Seleccioná una provincia.") &&
+    validarLargoDeCampos() &&
     validarEnvioExpress()
   );
 };

@@ -61,9 +61,9 @@
 
           <h3>Datos del comprador</h3>
           <label for="nombre">Nombre</label>
-          <input type="text" id="nombre" name="nombre" placeholder="Ej.: Juan" oninput="dejarSoloLetras(this)" onblur="validarSoloLetras('nombre', 'El nombre')">
+          <input type="text" id="nombre" name="nombre" maxlength="60" placeholder="Ej.: Juan" oninput="dejarSoloLetras(this)" onblur="validarSoloLetras('nombre', 'El nombre')">
           <label for="apellido">Apellido</label>
-          <input type="text" id="apellido" name="apellido" placeholder="Ej.: Pérez" oninput="dejarSoloLetras(this)" onblur="validarSoloLetras('apellido', 'El apellido')">
+          <input type="text" id="apellido" name="apellido" maxlength="60" placeholder="Ej.: Pérez" oninput="dejarSoloLetras(this)" onblur="validarSoloLetras('apellido', 'El apellido')">
           <label for="dni">DNI</label>
           <input type="text" id="dni" name="dni" placeholder="Solo números, 7 u 8 dígitos" inputmode="numeric" maxlength="8" oninput="dejarSoloNumeros(this)" onblur="validarDni()">
           <label for="genero">Género</label>
@@ -76,17 +76,17 @@
 
           <h3>Dirección de entrega</h3>
           <label for="calle">Calle</label>
-          <input type="text" id="calle" name="calle" oninput="dejarSoloLetras(this)" onblur="validarSoloLetras('calle', 'La calle')" placeholder="Ej.: San Martín">
+          <input type="text" id="calle" name="calle" maxlength="100" oninput="dejarSoloLetras(this)" onblur="validarSoloLetras('calle', 'La calle')" placeholder="Ej.: San Martín">
           <label for="numero">Número</label>
           <input type="text" id="numero" name="numero" placeholder="Ej.: 1234" inputmode="numeric" maxlength="5" oninput="dejarSoloNumeros(this)" onblur="validarNumeroCalle()">
           <label for="piso">Piso (opcional)</label>
           <input type="text" id="piso" name="piso" placeholder="Ej.: 3" inputmode="numeric" maxlength="2" oninput="dejarSoloNumeros(this)">
           <label for="departamento">Departamento (opcional)</label>
-          <input type="text" id="departamento" name="departamento" placeholder="Ej.: B">
+          <input type="text" id="departamento" name="departamento" maxlength="20" placeholder="Ej.: B">
           <label for="codigo-postal">Código postal</label>
           <input type="text" id="codigo-postal" name="codigo-postal" placeholder="Ej.: 5000" inputmode="numeric" maxlength="4" oninput="dejarSoloNumeros(this)" onblur="validarCodigoPostal()">
           <label for="ciudad">Ciudad</label>
-          <input type="text" id="ciudad" name="ciudad" placeholder="Ej.: Córdoba" oninput="dejarSoloLetras(this)" onblur="validarSoloLetras('ciudad', 'La ciudad')">
+          <input type="text" id="ciudad" name="ciudad" maxlength="80" placeholder="Ej.: Córdoba" oninput="dejarSoloLetras(this)" onblur="validarSoloLetras('ciudad', 'La ciudad')">
           <label for="provincia">Provincia</label>
           <select id="provincia" name="provincia" onchange="actualizarTotales()">
             <option value="">Seleccioná una opción</option>
@@ -97,7 +97,7 @@
             <option value="Santa Fe">Santa Fe</option>
           </select>
           <label for="observaciones">Observaciones (opcional)</label>
-          <textarea id="observaciones" name="observaciones" placeholder="Indicaciones para el envío, horarios, referencias."></textarea>
+          <textarea id="observaciones" name="observaciones" maxlength="300" placeholder="Indicaciones para el envío, horarios, referencias."></textarea>
 
           <button type="submit" class="boton-confirmar">Confirmar compra</button>
         </form>

@@ -3,6 +3,15 @@ import { CANTIDAD_MAXIMA, PROVINCIA_EXPRESS } from "@data/tienda";
 const NUMEROS = "0123456789";
 const LETRAS = "abcdefghijklmnñopqrstuvwxyzáéíóúü ";
 
+export const LIMITES_TEXTO = {
+  nombre: 60,
+  apellido: 60,
+  calle: 100,
+  departamento: 20,
+  ciudad: 80,
+  observaciones: 300,
+};
+
 const REGLAS = [
   {
     campo: "nombre",
@@ -64,6 +73,8 @@ const REGLAS = [
     permitidos: LETRAS,
     mensaje: "La ciudad solo puede contener letras.",
   },
+  { campo: "departamento" },
+  { campo: "observaciones" },
   { campo: "provincia", obligatorio: "Seleccioná una provincia." },
 ];
 
@@ -136,6 +147,10 @@ export const validarCampo = (campo, valor, exigirObligatorio) => {
 
   if (!regla) {
     return null;
+  }
+  const limite = LIMITES_TEXTO[campo];
+  if (limite !== undefined && valor.length > limite) {
+    return "El campo admite hasta " + limite + " caracteres.";
   }
   if (texto === "") {
     return exigirObligatorio && regla.obligatorio ? regla.obligatorio : null;

@@ -5,6 +5,7 @@ import { GENEROS, METODOS_ENVIO, PROVINCIAS } from "@data/tienda";
 import { calcularEnvio, calcularSubtotal } from "@utils/carrito";
 import { formatearPrecio } from "@utils/formato";
 import {
+  LIMITES_TEXTO,
   dejarSoloLetras,
   dejarSoloNumeros,
   validarCampo,
@@ -121,7 +122,7 @@ const Checkout = () => {
           id={campo.id}
           name={campo.id}
           inputMode={campo.largo ? "numeric" : "text"}
-          maxLength={campo.largo}
+          maxLength={campo.largo ?? LIMITES_TEXTO[campo.id]}
           placeholder={campo.ejemplo}
           value={datos[campo.id]}
           onChange={cambiarDato}
@@ -215,6 +216,7 @@ const Checkout = () => {
           <textarea
             id="observaciones"
             name="observaciones"
+            maxLength={LIMITES_TEXTO.observaciones}
             placeholder="Indicaciones para el envío, horarios, referencias."
             value={datos.observaciones}
             onChange={cambiarDato}
