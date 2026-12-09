@@ -1,6 +1,10 @@
 import Aviso from "@components/Aviso";
 
-// Página que se muestra cuando la ruta no existe.
+/**
+ * Página que se muestra cuando la ruta no existe.
+ * @method NoEncontrado
+ * @return {JSX.Element} Contenido que se muestra en pantalla.
+ */
 const NoEncontrado = () => {
   return (
     <Aviso

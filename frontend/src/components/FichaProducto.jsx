@@ -3,7 +3,15 @@ import { CANTIDAD_MAXIMA } from "@data/tienda";
 import { formatearPrecio } from "@utils/formato";
 import { leerCantidad, limitarCantidad } from "@utils/validaciones";
 
-// Ficha de un producto: galería, datos, elección de talle y cantidad, cálculo del subtotal y botón para agregarlo al carrito.
+/**
+ * Ficha de un producto: galería, datos, elección de talle y cantidad, cálculo del subtotal y botón para agregarlo al carrito.
+ * @method FichaProducto
+ * @param {object} props - Propiedades del componente.
+ * @param {object} props.producto - Producto a mostrar.
+ * @param {Function} props.alAgregar - Recibe el producto elegido para agregarlo al carrito.
+ * @param {Function} props.alAvisar - Muestra un mensaje al usuario en la ventana de aviso.
+ * @return {JSX.Element} Contenido que se muestra en pantalla.
+ */
 const FichaProducto = ({ producto, alAgregar, alAvisar }) => {
   const galeria = [producto.imagen, producto.imagenSecundaria];
   const [imagenActiva, setImagenActiva] = useState(0);
@@ -12,17 +20,32 @@ const FichaProducto = ({ producto, alAgregar, alAvisar }) => {
 
   const cantidadValida = leerCantidad(cantidad);
 
-  // Guarda el talle elegido.
+  /**
+   * Guarda el talle elegido.
+   * @method cambiarTalle
+   * @param {Event} evento - Cambio en la lista de talles.
+   * @return {void}
+   */
   const cambiarTalle = (evento) => {
     setTalle(evento.target.value);
   };
 
-  // Guarda la cantidad escrita (solo números, sin superar el máximo) para recalcular el subtotal.
+  /**
+   * Guarda la cantidad escrita (solo números, sin superar el máximo) para recalcular el subtotal.
+   * @method cambiarCantidad
+   * @param {Event} evento - Evento del campo que cambió o del formulario.
+   * @return {void}
+   */
   const cambiarCantidad = (evento) => {
     setCantidad(limitarCantidad(evento.target.value));
   };
 
-  // Valida la cantidad y agrega el producto al carrito. Si la cantidad es incorrecta avisa al usuario y blanquea el campo.
+  /**
+   * Valida la cantidad y agrega el producto al carrito.
+   * Si la cantidad es incorrecta avisa al usuario y blanquea el campo.
+   * @method agregar
+   * @return {void}
+   */
   const agregar = () => {
     if (cantidadValida === null) {
       alAvisar(`Ingresá una cantidad válida: un número entero entre 1 y ${CANTIDAD_MAXIMA}.`);

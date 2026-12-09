@@ -1,18 +1,38 @@
 import { formatearPrecio } from "@utils/formato";
 
-// Fila del carrito con los datos de un producto y sus controles.
+/**
+ * Fila del carrito con los datos de un producto y sus controles.
+ * @method ItemCarrito
+ * @param {object} props - Propiedades del componente.
+ * @param {object} props.item - Producto del carrito.
+ * @param {Function} props.alCambiarCantidad - Recibe el id y las unidades a sumar o restar.
+ * @param {Function} props.alEliminar - Recibe el id del producto a quitar.
+ * @return {JSX.Element} Contenido que se muestra en pantalla.
+ */
 const ItemCarrito = ({ item, alCambiarCantidad, alEliminar }) => {
-  // Resta una unidad del producto.
+  /**
+   * Resta una unidad del producto.
+   * @method restar
+   * @return {void}
+   */
   const restar = () => {
     alCambiarCantidad(item.id, -1);
   };
 
-  // Suma una unidad del producto.
+  /**
+   * Suma una unidad del producto.
+   * @method sumar
+   * @return {void}
+   */
   const sumar = () => {
     alCambiarCantidad(item.id, 1);
   };
 
-  // Quita el producto del carrito.
+  /**
+   * Quita el producto del carrito.
+   * @method eliminar
+   * @return {void}
+   */
   const eliminar = () => {
     alEliminar(item.id);
   };

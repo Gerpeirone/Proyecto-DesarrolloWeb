@@ -2,7 +2,12 @@ import { CANTIDAD_MAXIMA, METODOS_ENVIO } from "@data/tienda";
 
 const CLAVE_CARRITO = "crewlab_carrito_react";
 
-// Indica si un elemento guardado en el carrito tiene datos correctos.
+/**
+ * Indica si un elemento guardado en el carrito tiene datos correctos.
+ * @method esItemValido
+ * @param {object} item - Producto a agregar, con id, nombre, precio y cantidad.
+ * @return {boolean} true si tiene datos correctos.
+ */
 const esItemValido = (item) => {
   return (
     item !== null &&
@@ -13,22 +18,35 @@ const esItemValido = (item) => {
   );
 };
 
-// Lee el carrito guardado en el navegador y descarta los datos inválidos.
+/**
+ * Lee el carrito guardado en el navegador y descarta los datos inválidos.
+ * @method leerCarrito
+ * @return {Array<object>} Productos del carrito.
+ */
 export const leerCarrito = () => {
-  try {
-    const guardado = JSON.parse(localStorage.getItem(CLAVE_CARRITO));
-    return Array.isArray(guardado) ? guardado.filter(esItemValido) : [];
-  } catch {
+  const guardado = JSON.parse(localStorage.getItem(CLAVE_CARRITO));
+  if (guardado === null) {
     return [];
   }
+  return guardado.filter(esItemValido);
 };
 
-// Guarda el carrito en el navegador para conservarlo al recargar la página.
+/**
+ * Guarda el carrito en el navegador para conservarlo al recargar la página.
+ * @method guardarCarrito
+ * @param {Array<object>} carrito - Productos del carrito.
+ * @return {void}
+ */
 export const guardarCarrito = (carrito) => {
   localStorage.setItem(CLAVE_CARRITO, JSON.stringify(carrito));
 };
 
-// Deja una cantidad dentro del rango permitido, entre 1 y el máximo por producto.
+/**
+ * Deja una cantidad dentro del rango permitido, entre 1 y el máximo por producto.
+ * @method ajustarCantidad
+ * @param {number} cantidad - Cantidad pedida.
+ * @return {number} Cantidad dentro del rango permitido.
+ */
 const ajustarCantidad = (cantidad) => {
   if (cantidad < 1) {
     return 1;
@@ -39,28 +57,52 @@ const ajustarCantidad = (cantidad) => {
   return cantidad;
 };
 
-// Agrega un producto al carrito; si ya estaba, suma la cantidad.
+/**
+ * Agrega un producto al carrito; si ya estaba, suma la cantidad.
+ * @method agregarItem
+ * @param {Array<object>} carrito - Productos del carrito.
+ * @param {object} item - Producto a agregar, con id, nombre, precio y cantidad.
+ * @return {Array<object>} Nuevo carrito con el producto agregado.
+ */
 export const agregarItem = (carrito, item) => {
-  const existe = carrito.some((guardado) => guardado.id === item.id);
-  if (!existe) {
+  const existentes = carrito.filter((guardado) => guardado.id === item.id);
+  if (existentes.length === 0) {
     return [...carrito, item];
   }
   return cambiarCantidadItem(carrito, item.id, item.cantidad);
 };
 
-// Suma o resta unidades de un producto del carrito.
+/**
+ * Suma o resta unidades de un producto del carrito.
+ * @method cambiarCantidadItem
+ * @param {Array<object>} carrito - Productos del carrito.
+ * @param {string} id - Identificador del producto dentro del carrito.
+ * @param {number} variacion - Unidades a sumar (positivo) o restar (negativo).
+ * @return {Array<object>} Nuevo carrito con la cantidad actualizada.
+ */
 export const cambiarCantidadItem = (carrito, id, variacion) => {
   return carrito.map((item) =>
     item.id === id ? { ...item, cantidad: ajustarCantidad(item.cantidad + variacion) } : item
   );
 };
 
-// Quita un producto del carrito.
+/**
+ * Quita un producto del carrito.
+ * @method quitarItem
+ * @param {Array<object>} carrito - Productos del carrito.
+ * @param {string} id - Identificador del producto dentro del carrito.
+ * @return {Array<object>} Nuevo carrito sin ese producto.
+ */
 export const quitarItem = (carrito, id) => {
   return carrito.filter((item) => item.id !== id);
 };
 
-// Calcula la suma de precio por cantidad de todos los productos.
+/**
+ * Calcula la suma de precio por cantidad de todos los productos.
+ * @method calcularSubtotal
+ * @param {Array<object>} carrito - Productos del carrito.
+ * @return {number} Importe total de los productos.
+ */
 export const calcularSubtotal = (carrito) => {
   let suma = 0;
   carrito.forEach((item) => {
@@ -69,7 +111,12 @@ export const calcularSubtotal = (carrito) => {
   return suma;
 };
 
-// Cuenta las unidades que hay en el carrito.
+/**
+ * Cuenta las unidades que hay en el carrito.
+ * @method contarArticulos
+ * @param {Array<object>} carrito - Productos del carrito.
+ * @return {number} Cantidad total de unidades.
+ */
 export const contarArticulos = (carrito) => {
   let cantidad = 0;
   carrito.forEach((item) => {
@@ -78,8 +125,14 @@ export const contarArticulos = (carrito) => {
   return cantidad;
 };
 
-// Calcula el costo de envío; si no hay productos el envío no tiene costo.
+/**
+ * Calcula el costo de envío; si no hay productos el envío no tiene costo.
+ * @method calcularEnvio
+ * @param {string} metodo - Método de envío: domicilio, express o local.
+ * @param {number} subtotal - Importe de los productos del carrito.
+ * @return {number} Costo del envío.
+ */
 export const calcularEnvio = (metodo, subtotal) => {
-  const elegido = METODOS_ENVIO.find((envio) => envio.id === metodo);
-  return subtotal > 0 && elegido ? elegido.costo : 0;
+  const elegidos = METODOS_ENVIO.filter((envio) => envio.id === metodo);
+  return subtotal > 0 && elegidos.length > 0 ? elegidos[0].costo : 0;
 };

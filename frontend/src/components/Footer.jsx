@@ -1,4 +1,8 @@
-// Pie de página del sitio.
+/**
+ * Pie de página del sitio.
+ * @method Footer
+ * @return {JSX.Element} Contenido que se muestra en pantalla.
+ */
 const Footer = () => {
   return (
     <footer>

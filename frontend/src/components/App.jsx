@@ -7,7 +7,12 @@ import Carrito from "@pages/Carrito";
 import Checkout from "@pages/Checkout";
 import NoEncontrado from "@pages/NoEncontrado";
 
-// Componente raíz: define las rutas de la aplicación. Layout es la ruta principal y las páginas son sus rutas hijas.
+/**
+ * Componente raíz: define las rutas de la aplicación.
+ * Layout es la ruta principal y las páginas son sus rutas hijas.
+ * @method App
+ * @return {JSX.Element} Contenido que se muestra en pantalla.
+ */
 const App = () => {
   return (
     <HashRouter>

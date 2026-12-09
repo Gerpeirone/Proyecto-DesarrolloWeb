@@ -5,10 +5,14 @@ import Aviso from "@components/Aviso";
 import ListaProductos from "@components/ListaProductos";
 import { CATEGORIAS } from "@data/tienda";
 
-// Página de una categoría: lista los productos de la categoría indicada en la ruta.
+/**
+ * Página de una categoría: lista los productos de la categoría indicada en la ruta.
+ * @method Categoria
+ * @return {JSX.Element} Contenido que se muestra en pantalla.
+ */
 const Categoria = () => {
   const { categoria } = useParams();
-  const seleccionada = CATEGORIAS.find((item) => item.id === categoria);
+  const seleccionada = CATEGORIAS.filter((item) => item.id === categoria)[0];
   const [productos, setProductos] = useState(null);
   const [error, setError] = useState(false);
 
