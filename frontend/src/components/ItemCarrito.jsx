@@ -12,28 +12,28 @@ import { formatearPrecio } from "@utils/formato";
 const ItemCarrito = ({ item, alCambiarCantidad, alEliminar }) => {
   /**
    * Resta una unidad del producto.
-   * @method restar
+   * @method restarUnidad
    * @return {void}
    */
-  const restar = () => {
+  const restarUnidad = () => {
     alCambiarCantidad(item.id, -1);
   };
 
   /**
    * Suma una unidad del producto.
-   * @method sumar
+   * @method sumarUnidad
    * @return {void}
    */
-  const sumar = () => {
+  const sumarUnidad = () => {
     alCambiarCantidad(item.id, 1);
   };
 
   /**
    * Quita el producto del carrito.
-   * @method eliminar
+   * @method eliminarProducto
    * @return {void}
    */
-  const eliminar = () => {
+  const eliminarProducto = () => {
     alEliminar(item.id);
   };
 
@@ -48,14 +48,14 @@ const ItemCarrito = ({ item, alCambiarCantidad, alEliminar }) => {
         </p>
       </div>
       <div className="item-controles">
-        <button type="button" aria-label="Restar una unidad" onClick={restar}>
+        <button type="button" aria-label="Restar una unidad" onClick={restarUnidad}>
           -
         </button>
         <span className="item-cantidad">{item.cantidad}</span>
-        <button type="button" aria-label="Sumar una unidad" onClick={sumar}>
+        <button type="button" aria-label="Sumar una unidad" onClick={sumarUnidad}>
           +
         </button>
-        <button type="button" className="boton-eliminar" onClick={eliminar}>
+        <button type="button" className="boton-eliminar" onClick={eliminarProducto}>
           Eliminar
         </button>
       </div>

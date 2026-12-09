@@ -158,12 +158,12 @@ export const leerCantidad = (texto) => {
 
 /**
  * Indica si un valor con contenido cumple el formato de su regla.
- * @method cumpleFormato
+ * @method cumpleFormatoDelCampo
  * @param {object} regla - Regla del campo: caracteres permitidos y, si es numérico, su largo.
  * @param {string} texto - Texto a revisar o escrito por el usuario.
  * @return {boolean} true si el valor es correcto.
  */
-const cumpleFormato = (regla, texto) => {
+const cumpleFormatoDelCampo = (regla, texto) => {
   if (regla.permitidos === undefined) {
     return true;
   }
@@ -201,7 +201,7 @@ export const validarCampo = (campo, valor, exigirObligatorio) => {
   if (texto === "") {
     return exigirObligatorio && regla.obligatorio ? regla.obligatorio : null;
   }
-  return cumpleFormato(regla, texto) ? null : regla.mensaje;
+  return cumpleFormatoDelCampo(regla, texto) ? null : regla.mensaje;
 };
 
 /**

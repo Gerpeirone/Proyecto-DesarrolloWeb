@@ -43,10 +43,10 @@ const FichaProducto = ({ producto, alAgregar, alAvisar }) => {
   /**
    * Valida la cantidad y agrega el producto al carrito.
    * Si la cantidad es incorrecta avisa al usuario y blanquea el campo.
-   * @method agregar
+   * @method agregarProductoAlCarrito
    * @return {void}
    */
-  const agregar = () => {
+  const agregarProductoAlCarrito = () => {
     if (cantidadValida === null) {
       alAvisar(`Ingresá una cantidad válida: un número entero entre 1 y ${CANTIDAD_MAXIMA}.`);
       setCantidad("");
@@ -118,7 +118,7 @@ const FichaProducto = ({ producto, alAgregar, alAvisar }) => {
         <p className="subtotal">
           Subtotal: {cantidadValida === null ? "-" : formatearPrecio(producto.precio * cantidadValida)}
         </p>
-        <button type="button" className="boton-agregar" onClick={agregar}>
+        <button type="button" className="boton-agregar" onClick={agregarProductoAlCarrito}>
           Agregar al carrito
         </button>
       </div>

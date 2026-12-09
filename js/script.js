@@ -355,20 +355,20 @@ const cerrarCarrito = () => {
 
 /**
  * Muestra u oculta la ventana del carrito con su contenido actualizado.
- * @method alternarCarrito
+ * @method abrirOCerrarCarrito
  * @return {void}
  */
-const alternarCarrito = () => {
+const abrirOCerrarCarrito = () => {
   dibujarCarrito();
   document.getElementById("carrito-modal").classList.toggle("oculto");
 };
 
 /**
  * Abre o cierra el menú de navegación.
- * @method alternarMenu
+ * @method abrirOCerrarMenu
  * @return {void}
  */
-const alternarMenu = () => {
+const abrirOCerrarMenu = () => {
   document.getElementById("menu").classList.toggle("activo");
 };
 

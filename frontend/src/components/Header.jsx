@@ -14,10 +14,10 @@ const Header = ({ cantidad }) => {
 
   /**
    * Abre o cierra el menú de navegación.
-   * @method alternarMenu
+   * @method abrirOCerrarMenu
    * @return {void}
    */
-  const alternarMenu = () => {
+  const abrirOCerrarMenu = () => {
     setMenuAbierto(!menuAbierto);
   };
 
@@ -48,7 +48,7 @@ const Header = ({ cantidad }) => {
           className="menu-hamburguesa"
           aria-label="Abrir menú"
           aria-expanded={menuAbierto}
-          onClick={alternarMenu}
+          onClick={abrirOCerrarMenu}
         >
           ☰
         </button>

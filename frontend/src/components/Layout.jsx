@@ -105,10 +105,10 @@ const Layout = () => {
 
   /**
    * Quita el aviso actual cuando la ventana se cierra.
-   * @method cerrarAviso
+   * @method limpiarAviso
    * @return {void}
    */
-  const cerrarAviso = () => {
+  const limpiarAviso = () => {
     setAviso(null);
   };
 
@@ -129,7 +129,7 @@ const Layout = () => {
         />
       </main>
       <Footer />
-      <VentanaAviso aviso={aviso} alResponder={responderAviso} alCerrar={cerrarAviso} />
+      <VentanaAviso aviso={aviso} alResponder={responderAviso} alCerrar={limpiarAviso} />
     </div>
   );
 };

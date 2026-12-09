@@ -65,11 +65,11 @@ const Checkout = () => {
 
   /**
    * Guarda en el estado el valor escrito o elegido en un campo.
-   * @method cambiarDato
+   * @method guardarDatoDelFormulario
    * @param {Event} evento - Evento del campo que cambió o del formulario.
    * @return {void}
    */
-  const cambiarDato = (evento) => {
+  const guardarDatoDelFormulario = (evento) => {
     const { name, value } = evento.target;
     let valor = value;
     if (CAMPOS_NUMERICOS.includes(name)) {
@@ -144,11 +144,11 @@ const Checkout = () => {
 
   /**
    * Arma la etiqueta y el campo de texto de un dato del formulario.
-   * @method dibujarCampo
+   * @method armarCampoDelFormulario
    * @param {object} campo - Configuración del campo: id, etiqueta, ejemplo y largo.
    * @return {JSX.Element} Etiqueta y campo de texto asociados.
    */
-  const dibujarCampo = (campo) => {
+  const armarCampoDelFormulario = (campo) => {
     return (
       <div className="campo" key={campo.id}>
         <label htmlFor={campo.id}>{campo.etiqueta}</label>
@@ -160,7 +160,7 @@ const Checkout = () => {
           maxLength={campo.largo !== undefined ? campo.largo : LIMITES_TEXTO[campo.id]}
           placeholder={campo.ejemplo}
           value={datos[campo.id]}
-          onChange={cambiarDato}
+          onChange={guardarDatoDelFormulario}
           onBlur={validarAlSalir}
         />
       </div>
@@ -220,10 +220,10 @@ const Checkout = () => {
         </div>
 
         <h3>Datos del comprador</h3>
-        {CAMPOS_COMPRADOR.map(dibujarCampo)}
+        {CAMPOS_COMPRADOR.map(armarCampoDelFormulario)}
         <div className="campo">
           <label htmlFor="genero">Género</label>
-          <select id="genero" name="genero" value={datos.genero} onChange={cambiarDato}>
+          <select id="genero" name="genero" value={datos.genero} onChange={guardarDatoDelFormulario}>
             <option value="">Seleccioná una opción</option>
             {GENEROS.map((genero) => (
               <option key={genero.id} value={genero.id}>
@@ -234,10 +234,10 @@ const Checkout = () => {
         </div>
 
         <h3>Dirección de entrega</h3>
-        {CAMPOS_DIRECCION.map(dibujarCampo)}
+        {CAMPOS_DIRECCION.map(armarCampoDelFormulario)}
         <div className="campo">
           <label htmlFor="provincia">Provincia</label>
-          <select id="provincia" name="provincia" value={datos.provincia} onChange={cambiarDato}>
+          <select id="provincia" name="provincia" value={datos.provincia} onChange={guardarDatoDelFormulario}>
             <option value="">Seleccioná una opción</option>
             {PROVINCIAS.map((provincia) => (
               <option key={provincia} value={provincia}>
@@ -254,7 +254,7 @@ const Checkout = () => {
             maxLength={LIMITES_TEXTO.observaciones}
             placeholder="Indicaciones para el envío, horarios, referencias."
             value={datos.observaciones}
-            onChange={cambiarDato}
+            onChange={guardarDatoDelFormulario}
           />
         </div>
 
