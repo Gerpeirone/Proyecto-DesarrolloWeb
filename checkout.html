@@ -61,11 +61,11 @@
 
           <h3>Datos del comprador</h3>
           <label for="nombre">Nombre</label>
-          <input type="text" id="nombre" name="nombre" maxlength="60" placeholder="Ej.: Juan" oninput="dejarSoloLetras(this)" onblur="validarSoloLetras('nombre', 'El nombre')">
+          <input type="text" id="nombre" name="nombre" maxlength="60" placeholder="Ej.: Juan" onblur="validarSoloLetras('nombre', 'El nombre')">
           <label for="apellido">Apellido</label>
-          <input type="text" id="apellido" name="apellido" maxlength="60" placeholder="Ej.: Pérez" oninput="dejarSoloLetras(this)" onblur="validarSoloLetras('apellido', 'El apellido')">
+          <input type="text" id="apellido" name="apellido" maxlength="60" placeholder="Ej.: Pérez" onblur="validarSoloLetras('apellido', 'El apellido')">
           <label for="dni">DNI</label>
-          <input type="text" id="dni" name="dni" placeholder="Solo números, 7 u 8 dígitos" inputmode="numeric" maxlength="8" oninput="dejarSoloNumeros(this)" onblur="validarDni()">
+          <input type="text" id="dni" name="dni" placeholder="Solo números, 7 u 8 dígitos" inputmode="numeric" maxlength="8" onblur="validarDni()">
           <label for="genero">Género</label>
           <select id="genero" name="genero">
             <option value="">Seleccioná una opción</option>
@@ -76,17 +76,17 @@
 
           <h3>Dirección de entrega</h3>
           <label for="calle">Calle</label>
-          <input type="text" id="calle" name="calle" maxlength="100" oninput="dejarSoloLetras(this)" onblur="validarSoloLetras('calle', 'La calle')" placeholder="Ej.: San Martín">
+          <input type="text" id="calle" name="calle" maxlength="100" onblur="validarSoloLetras('calle', 'La calle')" placeholder="Ej.: San Martín">
           <label for="numero">Número</label>
-          <input type="text" id="numero" name="numero" placeholder="Ej.: 1234" inputmode="numeric" maxlength="5" oninput="dejarSoloNumeros(this)" onblur="validarNumeroCalle()">
+          <input type="text" id="numero" name="numero" placeholder="Ej.: 1234" inputmode="numeric" maxlength="5" onblur="validarNumeroCalle()">
           <label for="piso">Piso (opcional)</label>
-          <input type="text" id="piso" name="piso" placeholder="Ej.: 3" inputmode="numeric" maxlength="2" oninput="dejarSoloNumeros(this)">
+          <input type="text" id="piso" name="piso" placeholder="Ej.: 3" inputmode="numeric" maxlength="2">
           <label for="departamento">Departamento (opcional)</label>
           <input type="text" id="departamento" name="departamento" maxlength="20" placeholder="Ej.: B">
           <label for="codigo-postal">Código postal</label>
-          <input type="text" id="codigo-postal" name="codigo-postal" placeholder="Ej.: 5000" inputmode="numeric" maxlength="4" oninput="dejarSoloNumeros(this)" onblur="validarCodigoPostal()">
+          <input type="text" id="codigo-postal" name="codigo-postal" placeholder="Ej.: 5000" inputmode="numeric" maxlength="4" onblur="validarCodigoPostal()">
           <label for="ciudad">Ciudad</label>
-          <input type="text" id="ciudad" name="ciudad" maxlength="80" placeholder="Ej.: Córdoba" oninput="dejarSoloLetras(this)" onblur="validarSoloLetras('ciudad', 'La ciudad')">
+          <input type="text" id="ciudad" name="ciudad" maxlength="80" placeholder="Ej.: Córdoba" onblur="validarSoloLetras('ciudad', 'La ciudad')">
           <label for="provincia">Provincia</label>
           <select id="provincia" name="provincia" onchange="actualizarTotales()">
             <option value="">Seleccioná una opción</option>
@@ -109,17 +109,6 @@
     </footer>
   </div>
 
-  <dialog id="aviso" class="ventana-aviso" aria-labelledby="aviso-titulo" aria-describedby="aviso-texto">
-    <div class="ventana-aviso-contenido">
-      <span id="aviso-icono" class="ventana-aviso-icono" aria-hidden="true">!</span>
-      <h2 id="aviso-titulo">Atención</h2>
-      <p id="aviso-texto"></p>
-      <div class="ventana-aviso-botones">
-        <button type="button" id="aviso-cancelar" class="ventana-aviso-boton boton-secundario oculto" onclick="responderAviso(false)">Cancelar</button>
-        <button type="button" id="aviso-aceptar" class="ventana-aviso-boton" onclick="responderAviso(true)">Aceptar</button>
-      </div>
-    </div>
-  </dialog>
 
   <script src="js/script.js"></script>
   <script src="js/checkout.js"></script>

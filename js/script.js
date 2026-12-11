@@ -3,15 +3,6 @@ const CANTIDAD_MAXIMA = 10;
 const NUMEROS = "0123456789";
 const LETRAS = "abcdefghijklmnñopqrstuvwxyzáéíóúü ";
 
-const TIPOS_AVISO = {
-  error: { titulo: "Atención", icono: "!" },
-  exito: { titulo: "¡Listo!", icono: "✓" },
-  confirmar: { titulo: "¿Estás seguro?", icono: "?" },
-};
-
-let accionConfirmada = null;
-let destinoAviso = "";
-
 /**
  * Da formato de moneda argentina a un número, sin decimales.
  * @method formatearPrecio
@@ -41,106 +32,6 @@ const soloContiene = (texto, permitidos) => {
     }
   }
   return true;
-};
-
-/**
- * Borra de un campo los caracteres que no están permitidos.
- * @method filtrarCampo
- * @param {HTMLInputElement} campo - Campo en el que escribe el usuario.
- * @param {string} permitidos - Caracteres aceptados, por ejemplo NUMEROS o LETRAS.
- * @return {void}
- */
-const filtrarCampo = (campo, permitidos) => {
-  let limpio = "";
-  for (let i = 0; i < campo.value.length; i++) {
-    if (permitidos.includes(campo.value[i].toLowerCase())) {
-      limpio += campo.value[i];
-    }
-  }
-  campo.value = limpio;
-};
-
-/**
- * Deja en un campo solo los números que escribió el usuario.
- * @method dejarSoloNumeros
- * @param {HTMLInputElement} campo - Campo en el que escribe el usuario.
- * @return {void}
- */
-const dejarSoloNumeros = (campo) => {
-  filtrarCampo(campo, NUMEROS);
-};
-
-/**
- * Deja en un campo solo las letras y espacios que escribió el usuario.
- * @method dejarSoloLetras
- * @param {HTMLInputElement} campo - Campo en el que escribe el usuario.
- * @return {void}
- */
-const dejarSoloLetras = (campo) => {
-  filtrarCampo(campo, LETRAS);
-};
-
-/**
- * Muestra un mensaje al usuario en la ventana de aviso (dialog) de CrewLab.
- * @method mostrarAviso
- * @param {string} mensaje - Texto que se le muestra al usuario.
- * @param {string} tipo - "error" para un problema, "exito" para una acción realizada o "confirmar" para una pregunta.
- * @param {string} destino - Página a la que se va al aceptar el aviso; vacío para quedarse en la misma.
- * @return {void}
- */
-const mostrarAviso = (mensaje, tipo = "error", destino = "") => {
-  const aviso = document.getElementById("aviso");
-  if (tipo === "exito") {
-    aviso.classList.add("ventana-aviso-exito");
-  } else {
-    aviso.classList.remove("ventana-aviso-exito");
-  }
-  document.getElementById("aviso-icono").innerText = TIPOS_AVISO[tipo].icono;
-  document.getElementById("aviso-titulo").innerText = TIPOS_AVISO[tipo].titulo;
-  document.getElementById("aviso-texto").innerText = mensaje;
-  document.getElementById("aviso-aceptar").innerText = "Aceptar";
-  document.getElementById("aviso-cancelar").classList.add("oculto");
-  destinoAviso = destino;
-  accionConfirmada = null;
-  if (!aviso.open) {
-    aviso.showModal();
-  }
-};
-
-/**
- * Pregunta al usuario si quiere realizar una acción que no se puede deshacer.
- * La acción solo se ejecuta si elige el botón de confirmar.
- * @method pedirConfirmacion
- * @param {string} mensaje - Texto que se le muestra al usuario.
- * @param {string} textoBoton - Texto del botón que confirma la acción.
- * @param {Function} accion - Función que se ejecuta si el usuario confirma.
- * @return {void}
- */
-const pedirConfirmacion = (mensaje, textoBoton, accion) => {
-  mostrarAviso(mensaje, "confirmar");
-  document.getElementById("aviso-aceptar").innerText = textoBoton;
-  const cancelar = document.getElementById("aviso-cancelar");
-  cancelar.classList.remove("oculto");
-  cancelar.focus();
-  accionConfirmada = accion;
-};
-
-/**
- * Cierra la ventana de aviso.
- * Si el usuario confirmó, realiza la acción pendiente y, si el aviso tenía una página de destino, la abre.
- * @method responderAviso
- * @param {boolean} confirmado - true si eligió el botón principal, false si eligió Cancelar.
- * @return {void}
- */
-const responderAviso = (confirmado) => {
-  document.getElementById("aviso").close();
-  if (confirmado && accionConfirmada !== null) {
-    accionConfirmada();
-  }
-  accionConfirmada = null;
-  if (confirmado && destinoAviso !== "") {
-    window.location.href = destinoAviso;
-  }
 };
 
 /**
@@ -302,22 +193,16 @@ const cambiarCantidad = (posicion, variacion) => {
 };
 
 /**
- * Pregunta si se quiere quitar un producto del carrito y, si el usuario confirma, lo quita.
+ * Quita un producto del carrito.
  * @method eliminarDelCarrito
  * @param {string} posicion - Posición del producto dentro del carrito (valor del botón presionado).
  * @return {void}
  */
 const eliminarDelCarrito = (posicion) => {
-  const item = leerCarrito()[Number(posicion)];
-  if (item === undefined) {
-    return;
-  }
-  pedirConfirmacion(`¿Querés quitar "${item.nombre}" del carrito?`, "Eliminar", () => {
-    const carrito = leerCarrito();
-    carrito.splice(Number(posicion), 1);
-    guardarCarrito(carrito);
-    dibujarCarrito();
-  });
+  const carrito = leerCarrito();
+  carrito.splice(Number(posicion), 1);
+  guardarCarrito(carrito);
+  dibujarCarrito();
 };
 
 /**
@@ -328,20 +213,6 @@ const eliminarDelCarrito = (posicion) => {
 const vaciarCarrito = () => {
   guardarCarrito([]);
   dibujarCarrito();
-};
-
-/**
- * Pregunta si se quiere vaciar el carrito y, si el usuario confirma, lo vacía.
- * Si el carrito ya está vacío no pregunta nada.
- * @method confirmarVaciarCarrito
- * @param {Function} alVaciar - Función que vacía el carrito y actualiza la pantalla.
- * @return {void}
- */
-const confirmarVaciarCarrito = (alVaciar = vaciarCarrito) => {
-  if (leerCarrito().length === 0) {
-    return;
-  }
-  pedirConfirmacion("Se van a quitar todos los productos del carrito.", "Vaciar carrito", alVaciar);
 };
 
 /**
@@ -379,7 +250,7 @@ const abrirOCerrarMenu = () => {
  */
 const irAlCheckout = () => {
   if (leerCarrito().length === 0) {
-    mostrarAviso("Tu carrito está vacío. Agregá un producto antes de continuar.");
+    alert("Tu carrito está vacío. Agregá un producto antes de continuar.");
     return;
   }
   window.location.href = "checkout.html";

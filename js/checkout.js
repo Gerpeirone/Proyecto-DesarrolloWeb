@@ -1,13 +1,5 @@
 const COSTOS_ENVIO = { domicilio: 2500, express: 6000, local: 0 };
 const PROVINCIA_EXPRESS = "Córdoba";
-const LIMITES_TEXTO = [
-  { id: "nombre", etiqueta: "El nombre", maximo: 60 },
-  { id: "apellido", etiqueta: "El apellido", maximo: 60 },
-  { id: "calle", etiqueta: "La calle", maximo: 100 },
-  { id: "departamento", etiqueta: "El departamento", maximo: 20 },
-  { id: "ciudad", etiqueta: "La ciudad", maximo: 80 },
-  { id: "observaciones", etiqueta: "Las observaciones", maximo: 300 },
-];
 
 /**
  * Devuelve el método de envío elegido en el formulario.
@@ -67,15 +59,13 @@ const actualizarTotales = () => {
 };
 
 /**
- * Pregunta si se quiere vaciar el carrito desde la página de compra y, si el usuario confirma, lo vacía y actualiza el resumen.
+ * Vacía el carrito desde la página de compra y actualiza el resumen.
  * @method vaciarCompra
  * @return {void}
  */
 const vaciarCompra = () => {
-  confirmarVaciarCarrito(() => {
-    vaciarCarrito();
-    actualizarTotales();
-  });
+  vaciarCarrito();
+  actualizarTotales();
 };
 
 /**
@@ -86,7 +76,7 @@ const vaciarCompra = () => {
  * @return {boolean} Siempre false, para indicar que la validación falló.
  */
 const informarError = (campo, mensaje) => {
-  mostrarAviso(mensaje);
+  alert(mensaje);
   campo.value = "";
   return false;
 };
@@ -179,26 +169,10 @@ const validarEnvioExpress = () => {
   if (obtenerMetodoEnvio() !== "express" || provincia === PROVINCIA_EXPRESS) {
     return true;
   }
-  mostrarAviso(`El envío express está disponible solo para la provincia de ${PROVINCIA_EXPRESS}.`);
+  alert(`El envío express está disponible solo para la provincia de ${PROVINCIA_EXPRESS}.`);
   document.getElementById("envio-domicilio").checked = true;
   actualizarTotales();
   return false;
-};
-
-/**
- * Comprueba que los campos de texto no superen la cantidad máxima de caracteres.
- * @method validarLargoDeCampos
- * @return {boolean} true si ningún campo supera su largo máximo.
- */
-const validarLargoDeCampos = () => {
-  for (let i = 0; i < LIMITES_TEXTO.length; i++) {
-    const limite = LIMITES_TEXTO[i];
-    const campo = document.getElementById(limite.id);
-    if (campo.value.length > limite.maximo) {
-      return informarError(campo, `${limite.etiqueta} admite hasta ${limite.maximo} caracteres.`);
-    }
-  }
-  return true;
 };
 
 /**
@@ -225,20 +199,19 @@ const validarFormulario = () => {
     validarObligatorio("ciudad", "La ciudad es obligatoria.") &&
     validarSoloLetras("ciudad", "La ciudad") &&
     validarObligatorio("provincia", "Seleccioná una provincia.") &&
-    validarLargoDeCampos() &&
     validarEnvioExpress()
   );
 };
 
 /**
  * Procesa el envío del formulario: valida, informa el total y vacía el carrito.
- * Al aceptar el aviso de compra realizada, vuelve a la página de inicio.
+ * Después vuelve a la página de inicio.
  * @method confirmarCompra
  * @return {boolean} Siempre false, para que la página no se recargue.
  */
 const confirmarCompra = () => {
   if (leerCarrito().length === 0) {
-    mostrarAviso("Tu carrito está vacío. Agregá productos antes de confirmar la compra.");
+    alert("Tu carrito está vacío. Agregá productos antes de confirmar la compra.");
     return false;
   }
 
@@ -247,9 +220,9 @@ const confirmarCompra = () => {
   }
 
   const total = actualizarTotales();
+  alert(`¡Gracias por tu compra! El total a pagar es ${formatearPrecio(total)}.`);
   vaciarCarrito();
-  actualizarTotales();
-  mostrarAviso(`¡Gracias por tu compra! El total a pagar es ${formatearPrecio(total)}.`, "exito", "index.html");
+  window.location.href = "index.html";
   return false;
 };
 

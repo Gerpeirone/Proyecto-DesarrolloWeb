@@ -81,24 +81,10 @@ const cambiarImagen = (idElegida) => {
 const leerCantidad = () => {
   const texto = document.getElementById("cantidad").value.trim();
   const cantidad = Number(texto);
-  if (texto === "" || isNaN(cantidad) || cantidad < 1 || cantidad > CANTIDAD_MAXIMA) {
+  if (texto === "" || !soloContiene(texto, NUMEROS) || cantidad < 1 || cantidad > CANTIDAD_MAXIMA) {
     return null;
   }
   return cantidad;
-};
-
-/**
- * Mientras el usuario escribe la cantidad, deja solo números, no permite superar el máximo y actualiza el subtotal.
- * @method limitarCantidad
- * @param {HTMLInputElement} campo - Campo en el que escribe el usuario.
- * @return {void}
- */
-const limitarCantidad = (campo) => {
-  dejarSoloNumeros(campo);
-  if (Number(campo.value) > CANTIDAD_MAXIMA) {
-    campo.value = String(CANTIDAD_MAXIMA);
-  }
-  actualizarSubtotal();
 };
 
 /**
@@ -167,7 +153,7 @@ const agregarProductoActual = () => {
   const cantidad = leerCantidad();
 
   if (cantidad === null) {
-    mostrarAviso(`Ingresá una cantidad válida: un número entero entre 1 y ${CANTIDAD_MAXIMA}.`);
+    alert(`Ingresá una cantidad válida: un número entero entre 1 y ${CANTIDAD_MAXIMA}.`);
     campoCantidad.value = "";
     actualizarSubtotal();
     return;
@@ -179,7 +165,7 @@ const agregarProductoActual = () => {
     precio: productoActual.precio,
     cantidad: cantidad,
   });
-  mostrarAviso("Producto agregado al carrito.", "exito");
+  alert("Producto agregado al carrito.");
 };
 
 mostrarProducto();
