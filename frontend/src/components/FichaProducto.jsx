@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { CANTIDAD_MAXIMA } from "@data/tienda";
 import { formatearPrecio } from "@utils/formato";
-import { leerCantidad, limitarCantidad } from "@utils/validaciones";
+import { leerCantidad } from "@utils/validaciones";
 
 /**
  * Ficha de un producto: galería, datos, elección de talle y cantidad, cálculo del subtotal y botón para agregarlo al carrito.
@@ -9,10 +9,9 @@ import { leerCantidad, limitarCantidad } from "@utils/validaciones";
  * @param {object} props - Propiedades del componente.
  * @param {object} props.producto - Producto a mostrar.
  * @param {Function} props.alAgregar - Recibe el producto elegido para agregarlo al carrito.
- * @param {Function} props.alAvisar - Muestra un mensaje al usuario en la ventana de aviso.
  * @return {JSX.Element} Contenido que se muestra en pantalla.
  */
-const FichaProducto = ({ producto, alAgregar, alAvisar }) => {
+const FichaProducto = ({ producto, alAgregar }) => {
   const galeria = [producto.imagen, producto.imagenSecundaria];
   const [imagenActiva, setImagenActiva] = useState(0);
   const [talle, setTalle] = useState(producto.talles[0]);
@@ -31,13 +30,13 @@ const FichaProducto = ({ producto, alAgregar, alAvisar }) => {
   };
 
   /**
-   * Guarda la cantidad escrita (solo números, sin superar el máximo) para recalcular el subtotal.
+   * Guarda la cantidad escrita para recalcular el subtotal.
    * @method cambiarCantidad
    * @param {Event} evento - Evento del campo que cambió o del formulario.
    * @return {void}
    */
   const cambiarCantidad = (evento) => {
-    setCantidad(limitarCantidad(evento.target.value));
+    setCantidad(evento.target.value);
   };
 
   /**
@@ -48,7 +47,7 @@ const FichaProducto = ({ producto, alAgregar, alAvisar }) => {
    */
   const agregarProductoAlCarrito = () => {
     if (cantidadValida === null) {
-      alAvisar(`Ingresá una cantidad válida: un número entero entre 1 y ${CANTIDAD_MAXIMA}.`);
+      alert(`Ingresá una cantidad válida: un número entero entre 1 y ${CANTIDAD_MAXIMA}.`);
       setCantidad("");
       return;
     }
@@ -60,7 +59,7 @@ const FichaProducto = ({ producto, alAgregar, alAvisar }) => {
       imagen: producto.imagen,
       cantidad: cantidadValida,
     });
-    alAvisar("Producto agregado al carrito.", "exito");
+    alert("Producto agregado al carrito.");
   };
 
   return (

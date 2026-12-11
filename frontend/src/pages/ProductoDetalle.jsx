@@ -11,7 +11,7 @@ import FichaProducto from "@components/FichaProducto";
  */
 const ProductoDetalle = () => {
   const { id } = useParams();
-  const { agregarAlCarrito, mostrarAviso } = useOutletContext();
+  const { agregarAlCarrito } = useOutletContext();
   const [producto, setProducto] = useState(undefined);
   const [error, setError] = useState(false);
 
@@ -51,7 +51,6 @@ const ProductoDetalle = () => {
       key={producto.id}
       producto={producto}
       alAgregar={agregarAlCarrito}
-      alAvisar={mostrarAviso}
     />
   );
 };

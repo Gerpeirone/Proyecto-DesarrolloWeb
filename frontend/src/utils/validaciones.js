@@ -95,54 +95,6 @@ const soloContiene = (texto, permitidos) => {
 };
 
 /**
- * Quita del texto los caracteres que no están permitidos.
- * @method filtrarTexto
- * @param {string} texto - Texto a revisar o escrito por el usuario.
- * @param {string} permitidos - Caracteres aceptados, por ejemplo NUMEROS o LETRAS.
- * @return {string} El mismo texto, solo con los caracteres permitidos.
- */
-const filtrarTexto = (texto, permitidos) => {
-  let limpio = "";
-  for (let i = 0; i < texto.length; i++) {
-    if (permitidos.includes(texto[i].toLowerCase())) {
-      limpio += texto[i];
-    }
-  }
-  return limpio;
-};
-
-/**
- * Deja en el texto solo los números, para los campos numéricos.
- * @method dejarSoloNumeros
- * @param {string} texto - Texto a revisar o escrito por el usuario.
- * @return {string} El texto solo con sus dígitos.
- */
-export const dejarSoloNumeros = (texto) => {
-  return filtrarTexto(texto, NUMEROS);
-};
-
-/**
- * Deja en el texto solo las letras y espacios, para los campos de nombre, apellido y ciudad.
- * @method dejarSoloLetras
- * @param {string} texto - Texto a revisar o escrito por el usuario.
- * @return {string} El texto solo con sus letras y espacios.
- */
-export const dejarSoloLetras = (texto) => {
-  return filtrarTexto(texto, LETRAS);
-};
-
-/**
- * Prepara la cantidad que escribe el usuario: deja solo números y no permite superar el máximo.
- * @method limitarCantidad
- * @param {string} texto - Texto a revisar o escrito por el usuario.
- * @return {string} Cantidad lista para mostrar en el campo.
- */
-export const limitarCantidad = (texto) => {
-  const digitos = dejarSoloNumeros(texto);
-  return Number(digitos) > CANTIDAD_MAXIMA ? String(CANTIDAD_MAXIMA) : digitos;
-};
-
-/**
  * Convierte el texto ingresado como cantidad en un número válido.
  * @method leerCantidad
  * @param {string} texto - Texto a revisar o escrito por el usuario.
@@ -150,7 +102,7 @@ export const limitarCantidad = (texto) => {
  */
 export const leerCantidad = (texto) => {
   const cantidad = Number(texto);
-  if (texto.trim() === "" || isNaN(cantidad) || cantidad < 1 || cantidad > CANTIDAD_MAXIMA) {
+  if (texto.trim() === "" || !soloContiene(texto.trim(), NUMEROS) || cantidad < 1 || cantidad > CANTIDAD_MAXIMA) {
     return null;
   }
   return cantidad;
@@ -194,10 +146,6 @@ export const validarCampo = (campo, valor, exigirObligatorio) => {
     return null;
   }
   const regla = encontradas[0];
-  const limite = LIMITES_TEXTO[campo];
-  if (limite !== undefined && valor.length > limite) {
-    return "El campo admite hasta " + limite + " caracteres.";
-  }
   if (texto === "") {
     return exigirObligatorio && regla.obligatorio ? regla.obligatorio : null;
   }

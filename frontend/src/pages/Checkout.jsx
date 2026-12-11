@@ -6,8 +6,6 @@ import { calcularEnvio, calcularSubtotal } from "@utils/carrito";
 import { formatearPrecio } from "@utils/formato";
 import {
   LIMITES_TEXTO,
-  dejarSoloLetras,
-  dejarSoloNumeros,
   validarCampo,
   validarCompra,
 } from "@utils/validaciones";
@@ -42,11 +40,6 @@ const CAMPOS_DIRECCION = [
   { id: "ciudad", etiqueta: "Ciudad", ejemplo: "Ej.: Córdoba" },
 ];
 
-const CAMPOS_NUMERICOS = [...CAMPOS_COMPRADOR, ...CAMPOS_DIRECCION]
-  .filter((campo) => campo.largo)
-  .map((campo) => campo.id);
-
-const CAMPOS_LETRAS = ["nombre", "apellido", "calle", "ciudad"];
 
 /**
  * Página para finalizar la compra: resumen, cálculo de envío y total, y formulario con validación de los datos del comprador.
@@ -54,7 +47,7 @@ const CAMPOS_LETRAS = ["nombre", "apellido", "calle", "ciudad"];
  * @return {JSX.Element} Contenido que se muestra en pantalla.
  */
 const Checkout = () => {
-  const { carrito, vaciarCarrito, mostrarAviso } = useOutletContext();
+  const { carrito, vaciarCarrito } = useOutletContext();
   const navigate = useNavigate();
   const [datos, setDatos] = useState(DATOS_INICIALES);
   const [metodoEnvio, setMetodoEnvio] = useState(METODOS_ENVIO[0].id);
@@ -71,13 +64,7 @@ const Checkout = () => {
    */
   const guardarDatoDelFormulario = (evento) => {
     const { name, value } = evento.target;
-    let valor = value;
-    if (CAMPOS_NUMERICOS.includes(name)) {
-      valor = dejarSoloNumeros(value);
-    } else if (CAMPOS_LETRAS.includes(name)) {
-      valor = dejarSoloLetras(value);
-    }
-    setDatos((actuales) => ({ ...actuales, [name]: valor }));
+    setDatos((actuales) => ({ ...actuales, [name]: value }));
   };
 
   /**
@@ -88,7 +75,7 @@ const Checkout = () => {
    * @return {void}
    */
   const informarError = (campo, mensaje) => {
-    mostrarAviso(mensaje);
+    alert(mensaje);
     setDatos((actuales) => ({ ...actuales, [campo]: "" }));
   };
 
@@ -127,7 +114,7 @@ const Checkout = () => {
     const error = validarCompra(datos, metodoEnvio);
 
     if (error && error.campo === "envio") {
-      mostrarAviso(error.mensaje);
+      alert(error.mensaje);
       setMetodoEnvio(METODOS_ENVIO[0].id);
       return;
     }
@@ -137,9 +124,9 @@ const Checkout = () => {
       return;
     }
 
+    alert(`¡Gracias por tu compra! El total a pagar es ${formatearPrecio(total)}.`);
     vaciarCarrito();
     navigate("/");
-    mostrarAviso(`¡Gracias por tu compra! El total a pagar es ${formatearPrecio(total)}.`, "exito");
   };
 
   /**
